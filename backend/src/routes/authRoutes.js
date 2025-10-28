@@ -1,5 +1,5 @@
 import express from "express";
-import { login, register } from "../controller/authController.js";
+import { login, register } from "../controllers/authController.js";
 import { checkDuplicateEmail } from "../middlewares/checkDuplicateEmail.js";
 import { checkRoleExists } from "../middlewares/checkRoleExists.js";
 import { loginSchema, registerSchema, validate } from "../middlewares/index.js";
@@ -12,6 +12,6 @@ router.post(
     checkDuplicateEmail,
     register
 );
-router.get('/login', validate(loginSchema), login);
+router.post('/login', validate(loginSchema), login);
 
 export default router;

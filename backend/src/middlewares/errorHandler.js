@@ -1,3 +1,4 @@
+import { AppError } from "../utils/appError.js";
 export const errorHandlers = (err, req, res, next) => {
   console.error("Error caught:", err);
 
@@ -5,7 +6,15 @@ export const errorHandlers = (err, req, res, next) => {
   const status = err.statusCode || 500;
   const message = err.message || "Internal Server Error";
 
-  // Customize response for known error types
+  // Handle known AppError instances
+  if (err instanceof AppError) {
+    return res.status(status).json({
+      status: false,
+      message: err.message,
+    });
+  }
+
+  // Handle Joi validation errors
   if (err.isJoi) {
     return res.status(400).json({
       success: false,

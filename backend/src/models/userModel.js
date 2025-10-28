@@ -38,4 +38,4 @@ export const getAllUsersWithRole = () =>
             "u.is_active",
             "r.name as role_name",
             "r.description as role_description"
-        );
+        ).first();

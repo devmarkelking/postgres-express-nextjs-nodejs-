@@ -1,6 +1,6 @@
 import bcrypt from "bcryptjs";
-import { AppError } from "../lib/appError.js";
 import * as userModel from "../models/userModel.js";
+import { AppError } from "../utils/appError.js";
 
 export const loginUser = async ({ email, password }) => {
   const user = await userModel.findByEmail(email);

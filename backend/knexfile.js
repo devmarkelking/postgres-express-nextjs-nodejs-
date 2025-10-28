@@ -51,7 +51,10 @@ export default {
   production: {
     client: "pg",
     useNullAsDefault: true,
-    connection: process.env.DATABASE_URL,
+    connection: {
+      connectionString: process.env.PG_PROD_DATABASE_URL,
+      ssl: { rejectUnauthorized: false } // ✅ allow SSL certs from providers
+    },
     pool: {
       min: 2,
       max: 10

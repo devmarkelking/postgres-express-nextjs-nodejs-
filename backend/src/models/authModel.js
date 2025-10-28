@@ -6,7 +6,7 @@ export const register = async (user) => {
     const hashed = await bcrypt.hash(user.password,10);
     const [newUser] = await db("users")
         .insert({...user, password:hashed })
-        .returning("*");
+        .returning(["id", "email", "firstname", "lastname", "role_id"]);
     return newUser;
 }
 
@@ -28,5 +28,4 @@ export const login = async ({email, password}) =>
             "u.email": email,
             "u.password": password,
             "u.is_active": true
-        })
-        .first();
+        }).first();

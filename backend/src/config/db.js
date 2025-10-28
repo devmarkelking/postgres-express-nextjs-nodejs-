@@ -9,7 +9,7 @@ let dbInstance;
 
 if (!global.db) {
   global.db = knex(config[environment]);
-  console.log(`🔌 Database connected in ${environment} mode`);
+  console.log(`Database connected in ${environment} mode`);
 }
 
 dbInstance = global.db;
